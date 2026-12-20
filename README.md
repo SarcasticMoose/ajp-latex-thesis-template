@@ -1,5 +1,9 @@
 # Thesis template
 
+A LaTeX master's thesis template for **all fields of study at the Technical Faculty of the Academy named after Jakub from Paradyż in Gorzów Wielkopolski (Poland)**.
+
+The template is provided **free of charge** under the [MIT License](LICENSE).
+
 Repository layout:
 
 | Directory | Contents |
