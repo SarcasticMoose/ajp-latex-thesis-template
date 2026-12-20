@@ -1,0 +1,75 @@
+\thispagestyle{empty}
+\newgeometry{top=1.5cm, bottom=3cm, left=2.5cm, right=2.5cm}
+
+% LOGO
+\begin{center}
+\AutoLogo{graphics/university-logo.pdf}
+\end{center}\par
+
+\vspace*{0.5cm}
+
+% UNIVERSITY NAME (14 pt, bold, small caps)
+\begin{center}
+    {\fontsize{14}{17}\selectfont\textbf{\textsc{\AutoCollegeName}}}
+\end{center}\par
+
+\vspace*{1cm}
+
+% FACULTY (14 pt, small caps)
+\begin{center}
+    {\fontsize{14}{17}\selectfont\textsc{\AutoDepartment}}
+\end{center}\par
+
+\vspace*{0.25cm}
+
+% FIELD OF STUDY AND CODE (12 pt, small caps)
+\begin{center}
+    {\fontsize{12}{14}\selectfont\textsc{Kierunek i forma studiów: \AutoMajorName}} \\
+    {\fontsize{12}{14}\selectfont\textsc{Kod kierunku POL-on: \AutoPolonCode}}
+\end{center}\par
+
+\vspace*{2em}
+
+% AUTHOR NAME AND STUDENT ID (14 pt, bold, small caps)
+\begin{center}
+    {\fontsize{14}{17}\selectfont\textbf{\textsc{\AutoAuthor}}} \\[0.3em]
+    {\fontsize{14}{17}\selectfont\textbf{\textsc{Nr Albumu: \AutoNrAlbumuWartosc}}}
+\end{center}\par
+
+\vspace*{1em}
+
+% TYPE OF THESIS (12 pt, bold, small caps)
+\begin{center}
+    {\fontsize{12}{14}\selectfont\textbf{\textsc{\AutoThesisType}}}
+\end{center}\par
+
+\vspace*{0.5em}
+
+% THESIS TITLE (18 pt, bold, small caps)
+\begin{center}
+    {\fontsize{18}{22}\selectfont\textbf{\textsc{\AutoTitle}}}
+\end{center}\par
+
+\vspace*{4cm}
+
+% SUPERVISOR (12 pt, right-aligned)
+\noindent\begin{minipage}{\textwidth}
+    \begin{flushright}
+        {\fontsize{12}{14}\selectfont Promotor:}\par
+        \vspace*{0.3em}
+        {\fontsize{12}{14}\selectfont \AutoThesisSupervisor}
+    \end{flushright}
+\end{minipage}\par
+
+\vspace*{2cm}
+
+% FOOTER (12 pt, centered)
+\begin{center}
+    {\fontsize{12}{14}\selectfont \AutoCity, \AutoYear}
+\end{center}\par
+
+\restoregeometry
+% Reverse of the title page: blank page without header
+\clearpage
+\thispagestyle{empty}\mbox{}
+\clearpage

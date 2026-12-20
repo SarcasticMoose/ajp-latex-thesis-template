@@ -1,0 +1,37 @@
+\documentclass[12pt,twoside,a4paper]{book}
+
+% Definitions (thesis data: title, author, supervisor, etc.)
+\input{definitions.tex}
+
+% Configuration (packages, margins, formatting)
+\input{configuration.tex}
+
+% While working on a single chapter, compilation can be limited with
+% \includeonly{...} (see README.md, section "Quick compilation").
+
+\begin{document}
+
+\pdfbookmark[0]{Strona tytułowa}{bm:title-page}
+\input{content/title-page.tex}
+\input{content/declarations.tex}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Spis treści}
+\tableofcontents
+\onehalfspacing
+
+\include{content/glossary}
+\include{content/chapters/introduction}
+\include{content/chapters/chapter-1/chapter-1}
+\include{content/chapters/chapter-2/chapter-2}
+\include{content/chapters/chapter-3/chapter-3}
+\include{content/chapters/chapter-4/chapter-4}
+
+\printbibliography[heading=bibliography]
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Spis tabel}
+\listoftables
+\end{document}

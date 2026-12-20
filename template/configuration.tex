@@ -1,0 +1,159 @@
+% ===================================================
+% Packages
+% ===================================================
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{fontspec}
+\usepackage{lipsum}           
+\usepackage{fancyhdr}         
+\usepackage{hyperref}
+\usepackage{bookmark}          % PDF bookmarks (outline panel in the PDF viewer)
+\hypersetup{pdfpagemode=UseOutlines, bookmarksnumbered=true}
+\bookmarksetup{open, openlevel=1}
+\usepackage{csquotes}
+\usepackage[polish]{babel}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{setspace} 
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\usepackage{caption}
+\usepackage{indentfirst}
+\usepackage{enumitem}
+
+
+% TeX Gyre Termes loaded by file names (avoids font database issues)
+\setmainfont[
+  UprightFont=texgyretermes-regular.otf,
+  BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf,
+  SmallCapsFeatures={Letters=SmallCaps}
+]{texgyretermes-regular.otf}
+
+% Margins (inner 3.5 cm, other sides 2.5 cm, as required by the university)
+\usepackage[inner=3.5cm,outer=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+
+% Paragraph indent 0.75 cm
+\setlength{\parindent}{0.75cm}
+
+% ===================================================
+% Page numbering and headers
+% ===================================================
+\pagestyle{fancy}
+\fancyhead{}
+\fancyfoot{}
+\fancyhead[LE]{\fontsize{10}{12}\selectfont\textit{\AutoTitle}}
+\fancyhead[LO]{\fontsize{10}{12}\selectfont\textit{\AutoAuthor}}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{30pt}
+
+% Style for chapter opening pages (plain)
+\fancypagestyle{plain}{
+    \fancyhead[LE]{\fontsize{10}{12}\selectfont\textit{\AutoTitle}}
+    \fancyhead[LO]{\fontsize{10}{12}\selectfont\textit{\AutoAuthor}}
+    \fancyfoot[R]{\thepage}
+    \renewcommand{\headrulewidth}{0.4pt}
+}
+
+% ===================================================
+% Tables: continuous numbering across the thesis, caption above the table
+% (left-aligned, 11 pt, italic), source line below the table (left-aligned, 10 pt, italic)
+% ===================================================
+\counterwithout{table}{chapter}
+\DeclareCaptionFont{jedenascie}{\fontsize{11}{13}\selectfont}
+\captionsetup[table]{position=top, justification=raggedright,
+  singlelinecheck=false, font={jedenascie,it}, skip=4pt}
+% Usage below \end{tabular}: \zrodlotabeli{own elaboration}
+\newcommand{\zrodlotabeli}[1]{\par\vspace{4pt}%
+  {\raggedright\fontsize{10}{12}\selectfont\itshape Źródło: #1\par}}
+
+% ===================================================
+% Footnotes
+% ===================================================
+\usepackage[perpage]{footmisc}
+\renewcommand{\footnoterule}{\rule{0.4\columnwidth}{0.4pt}\vspace*{0.5em}}
+
+% ===================================================
+% Glossary (glossaries-extra; entries in glossary-entries.tex)
+% ===================================================
+\usepackage[nopostdot,nonumberlist,style=altlist]{glossaries-extra}
+\makenoidxglossaries
+\loadglsentries{glossary-entries}
+
+% ===================================================
+% Bibliography
+% ===================================================
+\usepackage[backend=biber, style=numeric-comp, sorting=nyt, language=polish]{biblatex}
+\addbibresource{bibliography.bib}
+
+% Name order: last name, first name
+\DeclareNameAlias{default}{last-first}
+
+% Bibliography heading
+\DefineBibliographyStrings{polish}{%
+  bibliography = {Spis literatury},
+}
+
+\defbibheading{bibliography}{
+  \chapter*{Spis literatury}
+  \thispagestyle{plain} % uses the plain style with rule and header
+  \addcontentsline{toc}{chapter}{Spis literatury}
+}
+
+% URL and access date formatting
+\DeclareFieldFormat{url}{\url{#1}}
+\DeclareFieldFormat{urldate}{dostęp: \thefield{urldate}}
+
+\renewbibmacro*{url+urldate}{
+  \printfield{url}%
+  \iflistundef{urldate}{}{\addcomma\space \printfield{urldate}}%
+  \addperiod
+}
+
+% Article titles in italics
+\DeclareFieldFormat[article]{title}{\textit{#1}}
+
+% ===================================================================
+% CHAPTER CONFIGURATION (INTRODUCTION, etc.)
+% ===================================================================
+
+% Chapter and section formatting as required by the university
+\titleformat{\chapter}[hang]
+  {\normalfont\bfseries\fontsize{16}{19}\selectfont\MakeUppercase}
+  {\thechapter.}
+  {0.5em}
+  {}
+
+\titleformat{\section}[hang]
+  {\normalfont\bfseries\fontsize{14}{17}\selectfont}
+  {\thesection}
+  {0.5em}
+  {}
+
+\titleformat{\subsection}[hang]
+  {\normalfont\bfseries\fontsize{12}{14}\selectfont}
+  {\thesubsection}
+  {0.5em}
+  {}
+
+\titleformat{\subsubsection}[hang]
+  {\normalfont\bfseries\fontsize{12}{14}\selectfont}
+  {\thesubsubsection}
+  {0.5em}
+  {}
+
+% Spacing before and after headings: {left}{before}{after}
+\titlespacing{\chapter}{0pt}{0pt}{20pt}
+\titlespacing{\section}{0pt}{12pt}{6pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+\titlespacing{\subsubsection}{0pt}{8pt}{4pt}
+% Stretch text only
+\raggedbottom

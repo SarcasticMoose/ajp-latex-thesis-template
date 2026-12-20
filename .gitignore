@@ -1,0 +1,35 @@
+# Pliki pomocnicze LaTeX / biber / latexmk
+*.aux
+*.bbl
+*.bbl-SAVE-ERROR
+*.bcf
+*.blg
+*.brf
+*.dvi
+*.fdb_latexmk
+*.fls
+*.glo
+*.gls
+*.glg
+*.ist
+*.ilg
+*.idx
+*.ind
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+*.pdf
+.build-done
+!template/graphics/university-logo.pdf
+
+# thesis-init build output
+tools/thesis-init/bin/
+tools/thesis-init/obj/
+
+# generated thesis (thesis-init apply)
+output/
