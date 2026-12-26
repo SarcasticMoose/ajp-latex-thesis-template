@@ -27,14 +27,31 @@
 \usepackage{enumitem}
 
 
-% TeX Gyre Termes loaded by file names (avoids font database issues)
-\setmainfont[
-  UprightFont=texgyretermes-regular.otf,
-  BoldFont=texgyretermes-bold.otf,
-  ItalicFont=texgyretermes-italic.otf,
-  BoldItalicFont=texgyretermes-bolditalic.otf,
-  SmallCapsFeatures={Letters=SmallCaps}
-]{texgyretermes-regular.otf}
+% Main font: Times New Roman (required by the university).
+% If it is not installed (e.g. Overleaf, plain TeX Live), fall back to TeX Gyre Termes,
+% a metric-compatible Times clone, loaded by file names (avoids font database issues).
+% Times New Roman has no small caps (used on the title page), so these come from
+% TeX Gyre Termes, whose glyph widths and shapes match Times closely.
+\IfFontExistsTF{Times New Roman}{%
+  \setmainfont[
+    SmallCapsFont=texgyretermes-regular.otf,
+    SmallCapsFeatures={Letters=SmallCaps},
+    BoldFeatures={SmallCapsFont=texgyretermes-bold.otf,
+                  SmallCapsFeatures={Letters=SmallCaps}},
+    ItalicFeatures={SmallCapsFont=texgyretermes-italic.otf,
+                    SmallCapsFeatures={Letters=SmallCaps}},
+    BoldItalicFeatures={SmallCapsFont=texgyretermes-bolditalic.otf,
+                        SmallCapsFeatures={Letters=SmallCaps}}
+  ]{Times New Roman}%
+}{%
+  \setmainfont[
+    UprightFont=texgyretermes-regular.otf,
+    BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf,
+    SmallCapsFeatures={Letters=SmallCaps}
+  ]{texgyretermes-regular.otf}%
+}
 
 % Margins (inner 3.5 cm, other sides 2.5 cm, as required by the university)
 \usepackage[inner=3.5cm,outer=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}

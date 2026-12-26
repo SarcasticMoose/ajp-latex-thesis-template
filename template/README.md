@@ -10,7 +10,8 @@ The template contains only the structure and empty sample chapters; the content 
   - **LuaLaTeX** (engine, required by `fontspec`),
   - **biber** (bibliography, `biblatex`),
   - **latexmk** (optional, but used by the `Makefile`),
-  - the **TeX Gyre Termes** font (`texgyretermes-*.otf`), available in the `tex-gyre` package or `texlive-fonts-extra`.
+  - the **Times New Roman** font (required by the university; on Debian/Ubuntu: `ttf-mscorefonts-installer`),
+  - the **TeX Gyre Termes** font (`texgyretermes-*.otf`), available in the `tex-gyre` package or `texlive-fonts-extra`. Times New Roman has no small caps, so the title page takes them from Termes. If Times New Roman is not installed (e.g. on Overleaf), the whole document falls back to Termes, a metric-compatible Times clone.
 - GNU `make` and `flock` (from `util-linux`; optional). The `Makefile` takes a lock, so a second build started while one is running exits at once with code 75 instead of corrupting the `.aux` files.
 
 On Debian/Ubuntu:
