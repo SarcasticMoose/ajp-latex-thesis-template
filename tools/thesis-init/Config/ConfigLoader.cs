@@ -23,15 +23,14 @@ public static class ConfigLoader
           title: "Title of your thesis"
           author: "First Last"
           studentId: "00000"
-          major: "Field of study, full-time"
+          major: "Field of study"
+          studyMode: full-time        # full-time (stacjonarne) or part-time (niestacjonarne)
           polonCode: "00000"
           type: master                # master (available); engineer is not supported yet
           supervisor: "dr hab. First Last"
-          city: "City"
 
+        # University name, faculty and city are fixed in the template.
         university:
-          name: "University name"
-          faculty: "Faculty name"
           logo: ""                  # optional path to a PDF logo; empty keeps the current logo
 
         layout:
@@ -74,12 +73,10 @@ public static class ConfigLoader
             ("thesis.author", FieldRules.Author(c.Thesis.Author)),
             ("thesis.studentId", FieldRules.StudentId(c.Thesis.StudentId)),
             ("thesis.major", FieldRules.Required(c.Thesis.Major, "Field of study")),
+            ("thesis.studyMode", FieldRules.StudyMode(c.Thesis.StudyMode)),
             ("thesis.polonCode", FieldRules.PolonCode(c.Thesis.PolonCode)),
             ("thesis.type", FieldRules.ThesisType(c.Thesis.Type)),
             ("thesis.supervisor", FieldRules.Supervisor(c.Thesis.Supervisor)),
-            ("thesis.city", FieldRules.City(c.Thesis.City)),
-            ("university.name", FieldRules.Required(c.University.Name, "University name")),
-            ("university.faculty", FieldRules.Required(c.University.Faculty, "Faculty name")),
             ("university.logo", FieldRules.PdfPath(c.University.Logo)),
             ("layout.bibliographyStyle", FieldRules.BibliographyStyle(c.Layout.BibliographyStyle)),
             ("layout.bibliographySorting", FieldRules.BibliographySorting(c.Layout.BibliographySorting)),

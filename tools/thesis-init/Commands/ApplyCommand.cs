@@ -13,8 +13,9 @@ public sealed class ApplySettings : CommandSettings
     [CommandOption("-f|--file <PATH>")]
     public string File { get; set; } = "thesis.yml";
 
+    /// <summary>Empty: ./template if it exists, otherwise the template shipped with the tool.</summary>
     [CommandOption("-t|--template <DIR>")]
-    public string Template { get; set; } = "template";
+    public string? Template { get; set; }
 
     [CommandOption("-o|--output <DIR>")]
     public string Output { get; set; } = "output";
@@ -22,12 +23,16 @@ public sealed class ApplySettings : CommandSettings
 
 public sealed class ApplyCommand : Command<ApplySettings>
 {
-    public override int Execute(CommandContext context, ApplySettings settings)
+    public override int Execute(CommandContext context, ApplySettings settings) =>
+        Run(settings.File, settings.Template, settings.Output);
+
+    /// <summary>Loads the config, copies the template to the output directory and fills it. Also used by init --apply.</summary>
+    public static int Run(string file, string? template, string output)
     {
         ThesisConfig config;
         try
         {
-            config = ConfigLoader.Load(settings.File);
+            config = ConfigLoader.Load(file);
         }
         catch (Exception ex) when (ex is FileNotFoundException or InvalidDataException)
         {
@@ -35,8 +40,8 @@ public sealed class ApplyCommand : Command<ApplySettings>
             return 1;
         }
 
-        var templateRoot = Path.GetFullPath(settings.Template);
-        var outputRoot = Path.GetFullPath(settings.Output);
+        var templateRoot = ResolveTemplate(template);
+        var outputRoot = Path.GetFullPath(output);
         var hub = new ProgressHub();
         var succeeded = false;
 
@@ -62,6 +67,23 @@ public sealed class ApplyCommand : Command<ApplySettings>
 
         AnsiConsole.MarkupLine("[red]Stopped at the first failed step. Fix the problem and run apply again.[/]");
         return 1;
+    }
+
+    /// <summary>
+    /// The template directory: the one given with --template, else ./template in the current
+    /// directory, else the copy shipped next to the tool (so apply works from any directory).
+    /// </summary>
+    private static string ResolveTemplate(string? option)
+    {
+        if (!string.IsNullOrWhiteSpace(option))
+        {
+            return Path.GetFullPath(option);
+        }
+
+        var local = Path.GetFullPath("template");
+        return Directory.Exists(local)
+            ? local
+            : Path.Combine(AppContext.BaseDirectory, "template");
     }
 
     private static IRenderable Render(IEnumerable<StepState> states)

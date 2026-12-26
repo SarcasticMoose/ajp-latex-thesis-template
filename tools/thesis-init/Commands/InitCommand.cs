@@ -15,13 +15,23 @@ public sealed class InitSettings : CommandSettings
 
     [CommandOption("--force")]
     public bool Force { get; set; }
+
+    /// <summary>Run apply right after writing the file.</summary>
+    [CommandOption("-a|--apply")]
+    public bool Apply { get; set; }
+
+    /// <summary>Used with --apply; see <see cref="ApplySettings.Template"/>.</summary>
+    [CommandOption("-t|--template <DIR>")]
+    public string? Template { get; set; }
+
+    /// <summary>Used with --apply.</summary>
+    [CommandOption("-o|--output <DIR>")]
+    public string Output { get; set; } = "output";
 }
 
-/// <summary>University data that stays the same for every thesis; offered as prompt defaults.</summary>
+/// <summary>University data offered as prompt defaults. Name, faculty and city are fixed in the template.</summary>
 public static class UniversityDefaults
 {
-    public const string Name = "Akademia im. Jakuba z Paradyża";
-
     /// <summary>Logo shipped with the template; resolved relative to the template directory.</summary>
     public const string Logo = "graphics/university-logo.pdf";
 }
@@ -48,6 +58,12 @@ public sealed class InitCommand : Command<InitSettings>
 
         System.IO.File.WriteAllText(settings.File, yaml, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
 
+        if (settings.Apply)
+        {
+            AnsiConsole.MarkupLine($"[green]Written[/] {Markup.Escape(settings.File)}.");
+            return ApplyCommand.Run(settings.File, settings.Template, settings.Output);
+        }
+
         AnsiConsole.MarkupLine($"[green]Written[/] {Markup.Escape(settings.File)}. Edit it, then run [bold]thesis-init apply[/].");
         return 0;
     }
@@ -60,8 +76,13 @@ public sealed class InitCommand : Command<InitSettings>
         config.Thesis.Title = Prompt("Title", "Title of your thesis", FieldRules.Title);
         config.Thesis.Author = Prompt("Author (first and last name)", "Jan Kowalski", FieldRules.Author);
         config.Thesis.StudentId = Prompt("Student ID (nr albumu, digits only)", "00000", FieldRules.StudentId);
-        config.Thesis.Major = Prompt("Field of study and study mode", "Field of study, full-time",
+        config.Thesis.Major = Prompt("Field of study", "Informatyka",
             v => FieldRules.Required(v, "Field of study"));
+        config.Thesis.StudyMode = AnsiConsole.Prompt(
+            new SelectionPrompt<string>()
+                .Title("Study mode")
+                .AddChoices(StudyModes.Available)
+                .UseConverter(StudyModes.Label));
         config.Thesis.PolonCode = Prompt("POL-on field code (digits only)", "00000", FieldRules.PolonCode);
         config.Thesis.Type = AnsiConsole.Prompt(
             new SelectionPrompt<string>()
@@ -69,13 +90,8 @@ public sealed class InitCommand : Command<InitSettings>
                 .AddChoices(ThesisTypes.Available)
                 .UseConverter(key => ThesisTypes.Label(key)));
         config.Thesis.Supervisor = Prompt("Supervisor", "dr hab. Jan Kowalski", FieldRules.Supervisor);
-        config.Thesis.City = Prompt("City", "City", FieldRules.City);
 
         AnsiConsole.MarkupLine("[bold]University[/]");
-        config.University.Name = Prompt("University name", UniversityDefaults.Name,
-            v => FieldRules.Required(v, "University name"));
-        config.University.Faculty = Prompt("Faculty name", "Faculty name",
-            v => FieldRules.Required(v, "Faculty name"));
         config.University.Logo = AnsiConsole.Prompt(
             new TextPrompt<string>("Path to a PDF logo, relative to template/ (leave empty to keep the current one)")
                 .DefaultValue(UniversityDefaults.Logo)

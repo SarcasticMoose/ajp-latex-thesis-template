@@ -24,8 +24,6 @@ public static class FieldRules
     // Two or more words, each starting with a letter (first name and last name).
     private static readonly Regex AuthorName = new(@"^\p{L}[\p{L}\-']*(\s+\p{L}[\p{L}\-']*)+$");
 
-    private static readonly Regex Place = new(@"^\p{L}[\p{L}\- ]*\p{L}$");
-
     public static string? Required(string value, string label) =>
         string.IsNullOrWhiteSpace(value) ? $"{label} is required." : null;
 
@@ -65,16 +63,6 @@ public static class FieldRules
             : "Enter the supervisor as on the title page, e.g. dr hab. Jan Kowalski.";
     }
 
-    public static string? City(string value)
-    {
-        if (string.IsNullOrWhiteSpace(value))
-        {
-            return "City is required.";
-        }
-
-        return Place.IsMatch(value.Trim()) ? null : "City may contain only letters, spaces and hyphens.";
-    }
-
     /// <summary>Student ID (nr albumu): digits only.</summary>
     public static string? StudentId(string value) => Digits(value, 4, 10, "Student ID (nr albumu)");
 
@@ -93,6 +81,11 @@ public static class FieldRules
             ? null
             : $"{label} must contain only digits (0-9), {min} to {max} of them.";
     }
+
+    public static string? StudyMode(string value) =>
+        StudyModes.Labels.ContainsKey(value.Trim())
+            ? null
+            : $"Study mode must be one of: {string.Join(", ", StudyModes.Available)}.";
 
     public static string? ThesisType(string value)
     {

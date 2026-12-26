@@ -14,18 +14,17 @@ public sealed class ThesisInfo
     public string Author { get; set; } = "";
     public string StudentId { get; set; } = "";
     public string Major { get; set; } = "";
+    /// <summary>Key from <see cref="StudyModes"/>, e.g. "full-time".</summary>
+    public string StudyMode { get; set; } = StudyModes.FullTime;
     public string PolonCode { get; set; } = "";
     /// <summary>Key from <see cref="ThesisTypes"/>, e.g. "master".</summary>
     public string Type { get; set; } = ThesisTypes.Master;
     public string Supervisor { get; set; } = "";
-    public string City { get; set; } = "";
 }
 
+/// <summary>University name, faculty and city are fixed in the template's definitions.tex.</summary>
 public sealed class UniversityInfo
 {
-    public string Name { get; set; } = "";
-    public string Faculty { get; set; } = "";
-
     /// <summary>Optional path to a PDF logo, relative to the thesis root. Empty means keep the current logo.</summary>
     public string Logo { get; set; } = "";
 }

@@ -12,8 +12,18 @@
   <ItemGroup>
     <PackageReference Include="Spectre.Console" Version="0.49.1" />
     <PackageReference Include="Spectre.Console.Cli" Version="0.49.1" />
-    <PackageReference Include="YamlDotNet" Version="16.3.0" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
     <PackageReference Include="System.Reactive" Version="6.0.1" />
+  </ItemGroup>
+
+  <!-- Ship the template next to the tool, so apply works from any directory.
+       LaTeX build artifacts are left out. -->
+  <ItemGroup>
+    <None Include="../../template/**"
+          Exclude="../../template/**/*.aux;../../template/**/*.log;../../template/**/*.bbl*;../../template/**/*.bcf*;../../template/**/*.blg;../../template/**/*.fdb_latexmk;../../template/**/*.fls;../../template/**/*.toc;../../template/**/*.lof;../../template/**/*.lot;../../template/**/*.out;../../template/**/*.run.xml;../../template/**/*.synctex.gz;../../template/**/*.xdv;../../template/**/*.glo;../../template/**/*.gls;../../template/**/*.ist;../../template/**/.build-done;../../template/**/.latexmk.lock;../../template/main.pdf"
+          LinkBase="template"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

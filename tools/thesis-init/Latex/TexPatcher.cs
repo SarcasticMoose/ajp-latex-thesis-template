@@ -34,22 +34,19 @@ public static class TexPatcher
             });
         }
 
-        // A line break in the config becomes a LaTeX line break (used for multi-line university names).
-        return sb.ToString().Replace("\n", @" \\ ");
+        return sb.ToString();
     }
 
     public static string PatchDefinitions(string text, ThesisConfig c)
     {
         text = SetMacro(text, "AutoTitle", Escape(c.Thesis.Title));
         text = SetMacro(text, "AutoAuthor", Escape(c.Thesis.Author));
-        text = SetMacro(text, "AutoCollegeName", Escape(c.University.Name));
-        text = SetMacro(text, "AutoDepartment", Escape(c.University.Faculty));
         text = SetMacro(text, "AutoNrAlbumuWartosc", Escape(c.Thesis.StudentId));
         text = SetMacro(text, "AutoPolonCode", Escape(c.Thesis.PolonCode));
         text = SetMacro(text, "AutoMajorName", Escape(c.Thesis.Major));
+        text = SetMacro(text, "AutoStudyMode", Escape(StudyModes.Label(c.Thesis.StudyMode.Trim())));
         text = SetMacro(text, "AutoThesisType", Escape(ThesisTypes.Label(c.Thesis.Type.Trim())));
         text = SetMacro(text, "AutoThesisSupervisor", Escape(c.Thesis.Supervisor));
-        text = SetMacro(text, "AutoCity", Escape(c.Thesis.City));
         return text;
     }
 
