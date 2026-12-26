@@ -11,7 +11,7 @@ The template contains only the structure and empty sample chapters; the content 
   - **biber** (bibliography, `biblatex`),
   - **latexmk** (optional, but used by the `Makefile`),
   - the **TeX Gyre Termes** font (`texgyretermes-*.otf`), available in the `tex-gyre` package or `texlive-fonts-extra`.
-- GNU `make` (optional).
+- GNU `make` and `flock` (from `util-linux`; optional). The `Makefile` takes a lock, so a second build started while one is running exits at once with code 75 instead of corrupting the `.aux` files.
 
 On Debian/Ubuntu:
 
@@ -51,6 +51,8 @@ latexmk -lualatex -interaction=nonstopmode main.tex
 
 Citations: `\cite{key}`, where `key` is the identifier in the first line of a BibTeX entry.
 Tables are numbered continuously across the thesis (see `configuration.tex`); source line under a table: `\zrodlotabeli{opracowanie własne}` (own elaboration).
+The list of tables ("Spis tabel") is printed only when the thesis contains at least one table.
+Footnotes are numbered continuously and always placed at the bottom of the page; widows and orphans (single lines of a paragraph at the top or bottom of a page) are suppressed.
 
 ## Adding a chapter
 

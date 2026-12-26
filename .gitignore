@@ -25,6 +25,7 @@
 *.xdv
 *.pdf
 .build-done
+.latexmk.lock
 !template/graphics/university-logo.pdf
 
 # thesis-init build output

@@ -7,7 +7,7 @@
 \usepackage{fontspec}
 \usepackage{lipsum}           
 \usepackage{fancyhdr}         
-\usepackage{hyperref}
+\usepackage[hyperfootnotes=false]{hyperref}
 \usepackage{bookmark}          % PDF bookmarks (outline panel in the PDF viewer)
 \hypersetup{pdfpagemode=UseOutlines, bookmarksnumbered=true}
 \bookmarksetup{open, openlevel=1}
@@ -43,6 +43,12 @@
 \setlength{\parindent}{0.75cm}
 
 % ===================================================
+% Widow and orphan control: a single line of a paragraph is never left
+% at the bottom or top of a page (the default penalties of 150 are too low).
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
 % Page numbering and headers
 % ===================================================
 \pagestyle{fancy}
@@ -78,8 +84,12 @@
 % ===================================================
 % Footnotes
 % ===================================================
-\usepackage[perpage]{footmisc}
-\renewcommand{\footnoterule}{\rule{0.4\columnwidth}{0.4pt}\vspace*{0.5em}}
+\usepackage[bottom]{footmisc}
+\renewcommand{\footnoterule}{\noindent\rule{0.4\columnwidth}{0.4pt}\vspace*{0.5em}}
+% Footnote: number, space, text (no indent)
+\makeatletter
+\renewcommand{\@makefntext}[1]{\noindent\textsuperscript{\@thefnmark}\ #1}
+\makeatother
 
 % ===================================================
 % Glossary (glossaries-extra; entries in glossary-entries.tex)
@@ -110,11 +120,9 @@
 
 % URL and access date formatting
 \DeclareFieldFormat{url}{\url{#1}}
-\DeclareFieldFormat{urldate}{dostęp: \thefield{urldate}}
-
 \renewbibmacro*{url+urldate}{
   \printfield{url}%
-  \iflistundef{urldate}{}{\addcomma\space \printfield{urldate}}%
+  \iffieldundef{urlyear}{}{\addcomma\space \printurldate}%
   \addperiod
 }
 

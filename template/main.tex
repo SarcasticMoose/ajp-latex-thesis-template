@@ -30,8 +30,12 @@
 
 \printbibliography[heading=bibliography]
 
+% List of tables only when the thesis contains at least one table
+% (the table counter counts tables placed before this point in the current run).
+\ifnum\value{table}>0
 \cleardoublepage
 \phantomsection
 \addcontentsline{toc}{chapter}{Spis tabel}
 \listoftables
+\fi
 \end{document}
