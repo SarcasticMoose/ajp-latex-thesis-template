@@ -1,0 +1,128 @@
+% datatool-polish.ldf — polska lokalizacja pakietu datatool (datatool-base v3).
+%
+% CTAN nie dostarcza modułu językowego datatool dla polskiego (jest tylko datatool-english).
+% Bez niego datatool-base zgłasza „No `datatool' support for dialect `polish'” i porównuje
+% wartości sortowania według kodów Unicode, przez co hasła na Ą, Ć, Ę, Ł, Ń, Ó, Ś, Ź, Ż
+% trafiają za Z. Z tego porównania korzysta \printnoidxglossary[sort=standard]
+% (glossaries: \dtlwordindexcompare → \DTLsortwordhandler → \DTLCurrentLocaleWordHandler).
+%
+% Plik leży obok main.tex; tracklang odnajduje go jako zasób „datatool-polish” dla babel/polish.
+% Wzorowany na datatool-english.ldf (N. Talbot). Obsługuje sortowanie, grupy liter
+% i tłumaczenia; formaty dat i czasu pozostają domyślne (praca ich nie używa).
+
+\TrackLangProvidesResource{polish}[2026/12/27 v1.0 (praca magisterska)]
+
+\ExplSyntaxOn
+
+% ---------------------------------------------------------------
+% Klucz sortowania: polska kolejność alfabetu
+%   a ą b c ć d e ę f g h i j k l ł m n ń o ó p q r s ś t u v w x y z ź ż
+% Litera z ogonkiem lub kreską zamienia się na literę podstawową z dopiskiem „~”
+% (U+007E, większy od każdej małej litery ASCII), np. „ł” → „l~”. Wtedy „lz…” < „ł…” < „m…”.
+% „ż” dostaje „~~”, aby po „ź” (z~) i przed nią nie stało żadne inne słowo na „z~”.
+% Litery obce (é, ü, ß …) sprowadza się do liter podstawowych, jak w datatool-english.
+% Wynik jest potem zamieniany na małe litery przez \DTLsortwordhandler.
+% ---------------------------------------------------------------
+\newcommand \DTLplLocaleHandler [ 1 ]
+{
+  \regex_replace_case_all:nN
+  {
+    {Ą} {A\cO\~}  {ą} {a\cO\~}
+    {Ć} {C\cO\~}  {ć} {c\cO\~}
+    {Ę} {E\cO\~}  {ę} {e\cO\~}
+    {Ł} {L\cO\~}  {ł} {l\cO\~}
+    {Ń} {N\cO\~}  {ń} {n\cO\~}
+    {Ó} {O\cO\~}  {ó} {o\cO\~}
+    {Ś} {S\cO\~}  {ś} {s\cO\~}
+    {Ź} {Z\cO\~}  {ź} {z\cO\~}
+    {Ż} {Z\cO\~\cO\~}  {ż} {z\cO\~\cO\~}
+    {À|Á|Â|Ã|Ä|Å} {A}
+    {Æ} {AE}
+    {Ç|Č} {C}
+    {È|É|Ê|Ë|Ě} {E}
+    {Ì|Í|Î|Ï} {I}
+    {Ñ|Ň} {N}
+    {Ò|Ô|Õ|Ö|Ø} {O}
+    {Ř} {R}
+    {Š} {S}
+    {Ù|Ú|Û|Ü|Ů} {U}
+    {Ý} {Y}
+    {Ž} {Z}
+    {à|á|â|ã|ä|å} {a}
+    {æ} {ae}
+    {ç|č} {c}
+    {è|é|ê|ë|ě} {e}
+    {ì|í|î|ï} {i}
+    {ñ|ň} {n}
+    {ò|ô|õ|ö|ø} {o}
+    {ř} {r}
+    {š} {s}
+    {ù|ú|û|ü|ů} {u}
+    {ý|ÿ} {y}
+    {ž} {z}
+    {ß} {ss}
+    {Œ} {OE}
+    {œ} {oe}
+    { \cM(.) } { \1 }
+    { (\ur{l_datatool_currencysigns_regex}) } { \cO\$ \1 }
+    { ’ } { \cO\" \cO\' }
+    { ‘ } { \cO\" \cO\` }
+    { („|”|“) } { \cO\" \cO\" }
+    { (—|–) } { \cO\" \cO\- }
+    { \cO([[:punct:]]) } { \cO\" \1 }
+  }
+  #1
+}
+
+% Grupa (nagłówek litery) wyznaczana z oryginalnej nazwy, a nie z klucza sortowania,
+% aby hasło na „Ł” trafiło do grupy „Ł”, a nie „L”.
+\newcommand \DTLplLocaleGetInitialLetter [ 2 ]
+ {
+   \datatool_get_first_letter:nN { #1 } #2
+ }
+
+\newcommand \DTLplLocaleGetGroupString [ 3 ]
+ {
+   \tl_set:Nn #3 { #1 }
+ }
+
+\newcommand \DTLplSetLetterGroups
+ {
+  \renewcommand \dtllettergroup [ 1 ]
+    { \text_titlecase_first:n { ##1 } }
+  \renewcommand \dtlnonlettergroup [ 1 ] { Symbole }
+  \renewcommand \dtlnumbergroup [ 1 ] { Liczby }
+  \renewcommand \dtlcurrencygroup [ 2 ] { Waluty }
+  \renewcommand \dtldatetimegroup [ 1 ] { Znaczniki~czasu }
+  \renewcommand \dtldategroup [ 1 ] { Daty }
+  \renewcommand \dtltimegroup [ 1 ] { Godziny }
+ }
+
+\newcommand \DTLplTranslations
+ {
+  \renewcommand \DTLandname { i }
+  \renewcommand \DTLdatatypeunsetname { nieustawiony }
+  \renewcommand \DTLdatatypestringname { tekst }
+  \renewcommand \DTLdatatypeintegername { liczba~całkowita }
+  \renewcommand \DTLdatatypedecimalname { liczba~dziesiętna }
+  \renewcommand \DTLdatatypecurrencyname { waluta }
+  \renewcommand \DTLdatatypedatetimename { data~i~godzina }
+  \renewcommand \DTLdatatypedatename { data }
+  \renewcommand \DTLdatatypetimename { godzina }
+  \renewcommand \DTLdatatypeinvalidname { niepoprawny }
+ }
+
+\newcommand \DTLplLocaleHook
+ {
+  \renewcommand \DTLCurrentLocaleWordHandler { \DTLplLocaleHandler }
+  \renewcommand \DTLCurrentLocaleGetInitialLetter { \DTLplLocaleGetInitialLetter }
+  \renewcommand \DTLCurrentLocaleGetGroupString { \DTLplLocaleGetGroupString }
+  \DTLplSetLetterGroups
+  \tl_set:Nn \l_datatool_current_language_tl { pl }
+  \DTLplTranslations
+ }
+
+\ExplSyntaxOff
+
+\TrackLangAddToCaptions{\DTLplLocaleHook}
+\endinput

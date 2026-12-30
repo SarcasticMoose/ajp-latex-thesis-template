@@ -26,6 +26,36 @@
 \usepackage{indentfirst}
 \usepackage{enumitem}
 
+% Lists with automatic item punctuation (Polish style: items end with a comma,
+% the last one with a full stop). Usage:
+%   \begin{wypunktowanie} ... \end{wypunktowanie}   (itemize)
+%   \begin{wyliczenie} ... \end{wyliczenie}         (enumerate)
+% Optional arguments: [item separator][final mark], e.g. \begin{wypunktowanie}[;][.]
+% or \begin{wypunktowanie}[][] for no punctuation. Write items without a final mark.
+\makeatletter
+\let\interp@item\item
+\def\interp@skip{0}
+\newcommand\interp@begin[1]{%
+  \def\interp@sep{}%
+  \renewcommand\item{%
+    \if1\interp@skip\gdef\interp@skip{0}\else\ifhmode\unskip\interp@sep\fi\fi
+    \def\interp@sep{#1}\interp@item}%
+}
+\newcommand\interp@end[1]{%
+  \if1\interp@skip\gdef\interp@skip{0}\else\ifhmode\unskip#1\fi\fi
+}
+\NewDocumentEnvironment{wyliczenie}{O{,}O{.}}%
+  {\begin{enumerate}\interp@begin{#1}}%
+  {\interp@end{#2}\end{enumerate}\gdef\interp@skip{1}}
+\NewDocumentEnvironment{wypunktowanie}{O{,}O{.}}%
+  {\begin{itemize}\interp@begin{#1}}%
+  {\interp@end{#2}\end{itemize}\gdef\interp@skip{1}}
+\makeatother
+
+% Microtypography (character protrusion and slight font expansion)
+% reduces lines sticking out into the margin (Overfull \hbox).
+\usepackage{microtype}
+
 
 % Main font: Times New Roman (required by the university).
 % If it is not installed (e.g. Overleaf, plain TeX Live), fall back to TeX Gyre Termes,
@@ -65,6 +95,12 @@
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
+% Extra interword stretch, used only when a paragraph cannot be broken
+% without a line sticking out into the margin.
+\setlength{\emergencystretch}{2em}
+% Allow a page to overflow by up to 2 pt (invisible; helps with [H] figures
+% and the widow/orphan penalties above).
+\vfuzz=2pt
 
 % Page numbering and headers
 % ===================================================
@@ -111,6 +147,8 @@
 % ===================================================
 % Glossary (glossaries-extra; entries in glossary-entries.tex)
 % ===================================================
+% Polish sorting order of entries (datatool, used by glossaries-extra) is provided
+% by the local module datatool-polish.ldf next to main.tex.
 \usepackage[nopostdot,nonumberlist,style=altlist]{glossaries-extra}
 \makenoidxglossaries
 \loadglsentries{glossary-entries}
@@ -120,9 +158,13 @@
 % ===================================================
 \usepackage[backend=biber, style=numeric-comp, sorting=nyt, language=polish]{biblatex}
 \addbibresource{bibliography.bib}
+% Allow breaking long URLs and DOIs after digits and lower/upper case letters
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+\setcounter{biburlucpenalty}{100}
 
 % Name order: last name, first name
-\DeclareNameAlias{default}{last-first}
+\DeclareNameAlias{default}{family-given}
 
 % Bibliography heading
 \DefineBibliographyStrings{polish}{%
