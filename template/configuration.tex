@@ -22,6 +22,9 @@
 \usepackage{tabularx}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcolumntype{C}{>{\centering\arraybackslash}X}
+\usepackage{etoolbox}
+% Row spacing in tables (only inside the table environment, matrices in equations are not affected)
+\AtBeginEnvironment{table}{\renewcommand{\arraystretch}{1.4}}
 \usepackage{caption}
 \usepackage{indentfirst}
 \usepackage{enumitem}
