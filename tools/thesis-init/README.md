@@ -44,7 +44,12 @@ Options:
 - `configuration.tex`: page margins, paragraph indent, and the biblatex style and sorting.
 - `graphics/university-logo.pdf`: copied from `university.logo` (relative to the template directory), if set.
 
-The tool only rewrites lines it knows. If a template line is changed or duplicated, `apply` stops with an error and does not write a partial result. Running `apply` again with the same file gives the same result (the output is re-copied from the template each time).
+The steps run in the order above, and `apply` stops at the first one that fails. `thesis.yml` is read and checked before anything is copied, so an invalid value leaves `output/` untouched.
+
+The tool only rewrites lines it knows, and each must appear exactly once in the template. If one is missing, changed or duplicated, `apply` stops with an error. The template has already been copied by then, and files filled in by earlier steps keep their changes. For example, when a line in `configuration.tex` doesn't match, `definitions.tex` is already filled in, but `configuration.tex` stays as in the template. A file is never left half-written. Fix the template and run `apply` again.
+
+> [!WARNING]
+> Each `apply` copies the template again and overwrites every file in the output directory that also exists in the template, including the chapters, `bibliography.bib` and `definitions.tex`. Files that exist only in the output directory are kept. Once you write the thesis in `output/`, running `apply` again replaces your text with the template's sample files. Back up `output/` first, or run `apply -o <new directory>` and copy only `definitions.tex` from there.
 
 ## Field rules
 

@@ -6,9 +6,9 @@ What's in the repository:
 
 | Directory | Contents |
 |---|---|
-| `template/` | The LaTeX thesis template (sources, `Makefile`, `README.md`). Edit the thesis here. |
+| `template/` | The LaTeX thesis template (sources, `Makefile`, `README.md`). Without `thesis-init`, write the thesis here. |
 | `tools/thesis-init/` | .NET tool that fills in the thesis data from `thesis.yml`. |
-| `output/` | Generated thesis, created by `thesis-init apply` (git-ignored). |
+| `output/` | Generated thesis, created by `thesis-init apply` (git-ignored). With `thesis-init`, write the thesis here. |
 
 ## Requirements
 
@@ -72,7 +72,7 @@ dotnet --version                      # only for thesis-init (10.0 or newer)
 
 ## What thesis-init does
 
-The title page and the declarations print the thesis data (title, author, supervisor and so on) from LaTeX macros in `template/definitions.tex`. `thesis-init` is a console tool that fills in those macros for you, so you don't have to edit LaTeX by hand. Run it when you start the thesis and again whenever the data changes.
+The title page and the declarations print the thesis data (title, author, supervisor and so on) from LaTeX macros in `template/definitions.tex`. `thesis-init` is a console tool that fills in those macros for you, so you don't have to edit LaTeX by hand. Run it once, before you start writing.
 
 `thesis-init init` asks for the thesis data in the terminal and saves the answers to `thesis.yml` in the current directory:
 
@@ -91,9 +91,12 @@ It doesn't ask for the university name, the faculty or the city, because those a
 
 You get a thesis in `output/` that is ready to build, with your data on the title page. `apply` never changes `template/`.
 
-Each `apply` copies the template again and overwrites every file in `output/` that also exists in `template/`. Files you added only to `output/` are kept. If `thesis.yml` has an invalid value, `apply` stops with an error before it touches `output/`. If a line that the tool fills in has been changed in the template, `apply` also stops with an error, and that file in `output/` stays unfilled.
+> [!WARNING]
+> Once you start writing in `output/`, don't run `apply` again without a backup. Each `apply` copies the template again and overwrites every file in `output/` that also exists in `template/`: the chapters, `bibliography.bib`, `definitions.tex` and the rest. Your text in those files is lost. Only files you added to `output/` yourself are kept. To change the thesis data later, edit `output/definitions.tex` by hand, or run `thesis-init apply -o new-output` and copy `definitions.tex` from there.
 
-All options and validation rules are described in `tools/thesis-init/README.md`.
+If `thesis.yml` has an invalid value, `apply` stops with an error before it touches `output/`. If a line that the tool fills in has been changed in the template, `apply` also stops with an error, and that file in `output/` stays unfilled.
+
+`tools/thesis-init/README.md` lists all options and validation rules.
 
 ## Installing thesis-init (optional)
 
