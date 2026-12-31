@@ -70,6 +70,31 @@ fc-list | grep -i "times new roman"   # Linux: should print the font files
 dotnet --version                      # only for thesis-init (10.0 or newer)
 ```
 
+## What thesis-init does
+
+The title page and the declarations print the thesis data (title, author, supervisor and so on) from LaTeX macros in `template/definitions.tex`. `thesis-init` is a console tool that fills in those macros for you, so you don't have to edit LaTeX by hand. Run it when you start the thesis and again whenever the data changes.
+
+`thesis-init init` asks for the thesis data in the terminal and saves the answers to `thesis.yml` in the current directory:
+
+- title, author and student ID (nr albumu)
+- field of study, study mode (full-time or part-time) and POL-on field code
+- type of thesis (only a master's thesis for now) and supervisor
+- optionally, the path to a university logo in PDF
+
+It doesn't ask for the university name, the faculty or the city, because those are fixed in the template. The file also gets the layout settings with their defaults: margins (3.5 cm inner, 2.5 cm on the other sides), a 0.75 cm paragraph indent, and the bibliography style (`numeric-comp`) and sorting (`nyt`). Change them in `thesis.yml` if you need to. `init --sample` writes a commented sample file instead of asking questions, and `init --apply` runs `apply` right after the questions.
+
+`thesis-init apply` reads `thesis.yml`, copies the whole `template/` directory to `output/` and fills in the copy:
+
+- `definitions.tex` gets the thesis data (special LaTeX characters such as `&`, `%` and `_` are escaped)
+- `configuration.tex` gets the margins, the paragraph indent and the bibliography settings
+- `graphics/university-logo.pdf` is replaced with your logo, if you set one
+
+You get a thesis in `output/` that is ready to build, with your data on the title page. `apply` never changes `template/`.
+
+Each `apply` copies the template again and overwrites every file in `output/` that also exists in `template/`. Files you added only to `output/` are kept. If `thesis.yml` has an invalid value, `apply` stops with an error before it touches `output/`. If a line that the tool fills in has been changed in the template, `apply` also stops with an error, and that file in `output/` stays unfilled.
+
+All options and validation rules are described in `tools/thesis-init/README.md`.
+
 ## Installing thesis-init (optional)
 
 Run these from the repository root. On macOS and Linux:
@@ -88,7 +113,7 @@ dotnet publish tools/thesis-init -c Release -o "$env:USERPROFILE\thesis-init"
 
 Then add `%USERPROFILE%\thesis-init` to `PATH` (Settings → System → About → Advanced system settings → Environment Variables) and open a new terminal.
 
-Without installing, run it as `dotnet run --project tools/thesis-init -- <command>` from the repository root.
+`dotnet publish` also copies the template next to the tool, so an installed `thesis-init` works from any directory. Without installing, run it as `dotnet run --project tools/thesis-init -- <command>` from the repository root.
 
 ## Building the thesis
 
@@ -123,8 +148,6 @@ The lock belongs to the running process, and the system releases it when that pr
 
 Calling `latexmk` directly skips the lock. Don't run it by hand while `make watch` is running. On Windows without WSL, where the `make` targets don't run, nothing guards against parallel builds, so run one `latexmk` at a time.
 
-## Notes
-
-- The template is copied next to the published `thesis-init`, so the tool works from any directory.
+## More documentation
 
 The template's own documentation is in `template/README.md`.
