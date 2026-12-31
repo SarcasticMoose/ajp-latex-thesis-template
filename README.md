@@ -1,10 +1,8 @@
 # Thesis template
 
-A LaTeX master's thesis template for **all fields of study at the Technical Faculty of the Academy named after Jakub from Paradyż in Gorzów Wielkopolski (Poland)**.
+A LaTeX template for master's theses in every field of study at the Technical Faculty of Akademia im. Jakuba z Paradyża in Gorzów Wielkopolski, Poland. It is free to use under the [MIT License](LICENSE).
 
-The template is provided **free of charge** under the [MIT License](LICENSE).
-
-Repository layout:
+What's in the repository:
 
 | Directory | Contents |
 |---|---|
@@ -16,9 +14,9 @@ Repository layout:
 
 | Tool | Needed for | Required? |
 |---|---|---|
-| TeX distribution ([TeX Live](https://tug.org/texlive/) or [MiKTeX](https://miktex.org/)) with **LuaLaTeX**, **biber** and **latexmk** | compiling the thesis | yes |
-| **Times New Roman** font | the font the university requires | yes for the submitted thesis (without it the document falls back to TeX Gyre Termes, a Times clone with the same metrics) |
-| GNU **make** and **flock** (from `util-linux`) | the `make build` / `make watch` / `make clean` shortcuts | no, you can call `latexmk` directly (see below) |
+| TeX distribution ([TeX Live](https://tug.org/texlive/) or [MiKTeX](https://miktex.org/)) with LuaLaTeX, biber and latexmk | compiling the thesis | yes |
+| Times New Roman font | the font the university requires | yes for the submitted thesis (without it the document falls back to TeX Gyre Termes, a Times clone with the same metrics) |
+| GNU make and flock (from `util-linux`) | the `make build` / `make watch` / `make clean` shortcuts | no, you can call `latexmk` directly (see below) |
 | [.NET 10 SDK](https://dotnet.microsoft.com/download) | the `thesis-init` tool that fills in the thesis data | no, you can edit `template/definitions.tex` by hand |
 
 The template loads fonts through `fontspec`, so it only builds with LuaLaTeX; `pdflatex` will not work. The full list of TeX packages is in `template/README.md`.
